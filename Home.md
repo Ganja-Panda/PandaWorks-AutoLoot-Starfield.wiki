@@ -120,5 +120,6 @@ Recommended reading order:
 6. [Terminal Menus](Terminal-Menus)
 7. [Destinations](Destinations)
 8. [Loot Categories](Loot-Categories)
-9. [Troubleshooting](Troubleshooting)
-10. [Support](Support)
+9. [Call Global Functions](Call-Global-Functions)
+10. [Troubleshooting](Troubleshooting)
+11. [Support](Support)
