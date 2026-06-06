@@ -275,13 +275,19 @@ Yes, both things matter.
 
 Corpse looting covers dead actors.
 
-Corpses are not handled exactly like normal containers.
+Corpses are not handled like normal containers.
 
-Bethesda corpse inventories can involve actor data, equipment, race behavior, and other nonsense from the engine swamp.
+Normal containers can be filtered by item category. Corpses currently cannot.
 
 If corpse looting is disabled, PWAL will not process corpses.
 
-If corpse looting is enabled, item categories still control what gets taken.
+If corpse looting is enabled, PWAL currently uses `TakeAll` on the corpse inventory.
+
+That means the corpse inventory is transferred as a whole. Armor, weapons, ammo, credits, throwables, apparel, and other corpse inventory items are not filtered individually by category toggles in the current release.
+
+All corpse loot goes to the selected corpse loot destination.
+
+Filtered corpse looting is planned, but it is not available in the current version.  
 
 ## Harvestables
 
