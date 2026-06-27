@@ -12,7 +12,7 @@ If looting is disabled, PWAL will ignore everything.
 
 Read that twice before reporting a bug.
 
-PWAL now supports both ground loot categories and selected space salvage categories. These are handled under one framework, but they may use different backend logic depending on the loot source.
+PWAL now supports both ground loot categories and selected space salvage support. These are handled under one framework, but they may use different backend logic depending on the loot source.
 
 ## How Categories Work
 
@@ -34,7 +34,7 @@ Some categories are source categories, such as containers, corpses, scanner-base
 
 Both matter.
 
-An item may be valid, but the source that contains it may still be disabled.
+An item may be valid, but the source that contains it may still be disabled or unsupported.
 
 ## Main Category Groups
 
@@ -76,7 +76,7 @@ Ground loot may be affected by scan radius, location restrictions, category togg
 
 Space salvage covers selected space-based loot sources.
 
-Depending on version and installed plugins, this may include:
+Confirmed supported in version **1.1.2**:
 
 * Asteroid deposits
 * Space cargo
@@ -220,11 +220,17 @@ If a keycard gets looted, it should go to the player.
 
 Contraband is special.
 
-Contraband defaults to PandaWorks Inventory because Starfield’s contraband scanning system can cause stupid arrest-loop problems.
+Current PWAL behavior routes contraband to the **Lodge Safe**.
 
-PWAL does not treat contraband like normal loot.
+This is intentional for the current release.
 
-This is intentional.
+Starfield’s contraband scanning system can cause stupid arrest-loop problems if automation moves contraband into the wrong place.
+
+Contraband in the player inventory can get the player busted.
+
+Contraband in normal ship cargo can also cause scan problems depending on shielded cargo and scan-jammer conditions.
+
+PandaWorks Inventory is being reviewed because it became visible to the contraband scanner unexpectedly. Until that behavior is fully understood and corrected, Lodge Safe routing is the safer current behavior.
 
 If you want to smuggle contraband, move it manually when you are ready.
 
@@ -378,7 +384,7 @@ Asteroid deposits may produce resources, but the asteroid deposit itself is a sp
 
 That means both the space salvage behavior and the related resource handling may matter.
 
-Supported asteroid deposit loot is intended to route into player ship cargo.
+Supported asteroid deposit loot is intended to route into **Player Ship Cargo**.
 
 If asteroid deposits are not looting, check:
 
@@ -387,6 +393,7 @@ If asteroid deposits are not looting, check:
 * Asteroid deposit support is enabled, if separately configurable.
 * The target is actually a supported asteroid deposit.
 * The player has a valid home ship or ship cargo target.
+* You checked Player Ship Cargo.
 
 ## Space Cargo
 
@@ -394,7 +401,7 @@ Space cargo covers supported cargo-style loot sources found during space gamepla
 
 Space cargo is not the same thing as normal ground containers.
 
-Supported space cargo is handled through the space salvage pipeline and is intended to route into player ship cargo.
+Supported space cargo is handled through the space salvage pipeline and is intended to route into **Player Ship Cargo**.
 
 If space cargo does not loot, check that the object is actually a supported space cargo source and not scenery, a quest object, or some decorative space trash wearing a useful-looking hat.
 
@@ -406,7 +413,11 @@ This is handled through the space salvage pipeline.
 
 Hostile ship debris is not the same thing as normal containers, corpses, or loose ground loot.
 
-Supported hostile ship debris is intended to route recovered loot into player ship cargo.
+Supported hostile ship debris is intended to route recovered loot into **Player Ship Cargo**.
+
+PWAL does not delete, disable, or mutate ship debris refs.
+
+It only transfers supported inventory.
 
 If hostile ship debris does not loot, check:
 
@@ -416,6 +427,7 @@ If hostile ship debris does not loot, check:
 * The destroyed ship/debris is actually supported.
 * The player has a valid home ship or ship cargo target.
 * The debris has exposed loot PWAL can safely process.
+* You checked Player Ship Cargo.
 
 Not every destroyed object in space is guaranteed to be salvageable.
 
@@ -488,6 +500,8 @@ Check this first:
 * Is the destination available?
 * Is the item blocked by forced rules?
 * Is the item exposed to Papyrus/CK in a way PWAL can process?
+* For space salvage, did you check Player Ship Cargo?
+* For contraband, did you check the Lodge Safe?
 
 Most reports should start with category settings.
 
@@ -507,7 +521,9 @@ Destinations decide where the item goes.
 
 Some loot may also have forced routing for safety, progression, or engine behavior.
 
-Supported space salvage is intended to route into player ship cargo.
+Supported space salvage is intended to route into **Player Ship Cargo**.
+
+Current contraband behavior routes contraband to the **Lodge Safe**.
 
 Check the destination page and your destination settings.
 
@@ -523,9 +539,9 @@ Forced rules override normal behavior when needed.
 
 Collectibles always go to the player.
 
-Contraband defaults to PandaWorks Inventory.
+Contraband currently routes to Lodge Safe.
 
-Supported space salvage is handled through a separate pipeline and is intended to route recovered loot into player ship cargo.
+Supported space salvage is handled through a separate pipeline and is intended to route recovered loot into Player Ship Cargo.
 
 If something is not being looted, check the category and source type before blaming the framework.
 
