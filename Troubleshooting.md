@@ -640,7 +640,7 @@ The other gets thrown into the void.
 
 Support, bug reports, testing feedback, and general discussion are handled through the PandaWorks Discord.
 
-https://discord.gg/aGJhkYb4
+https://discord.gg/u8QMDhhkth
 
 ## Summary
 
