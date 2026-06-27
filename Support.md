@@ -251,4 +251,4 @@ The panda helps those who bring usable information.
 
 Join the PandaWorks Discord for support and discussion:
 
-https://discord.gg/aGJhkYb4
+https://discord.gg/u8QMDhhkth
