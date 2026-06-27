@@ -12,6 +12,8 @@ That means it does three main things:
 
 If something does not loot, it usually failed one of those three steps.
 
+PWAL now covers both supported ground loot and supported space salvage. From the player’s point of view, it is one framework. Internally, ground looting and space salvage may use different paths so each system can be handled safely.
+
 ## Looting Must Be Enabled
 
 PWAL does nothing unless looting is enabled.
@@ -20,26 +22,59 @@ If looting is off, the framework is paused.
 
 This is intentional.
 
+## Ground Loot vs Space Salvage
+
+PWAL handles both ground-based looting and supported space salvage.
+
+These systems are connected through the same overall framework, but they are not all forced through the same backend scanner path.
+
+Ground looting handles normal loot sources such as:
+
+* Loose items
+* Containers
+* Corpses
+* Harvestables
+* Scanner-based loot sources
+* Supported world objects
+
+Space salvage handles supported space-based loot sources such as:
+
+* Asteroid deposits
+* Space cargo
+* Destroyed hostile ship debris
+
+Space salvage uses its own isolated pipeline instead of being forced through the normal ground-looting scanner.
+
+This keeps space salvage cleaner, safer, and easier to maintain while still allowing PWAL to act as one unified loot framework from the player’s point of view.
+
+Space salvage does **not** mean PWAL can loot every object floating in space.
+
+Some space objects are scenery, quest objects, activators, markers, or Bethesda nonsense wearing a rock costume.
+
 ## Categories Control What Gets Looted
 
 Loot categories control whether PWAL is allowed to loot a type of item.
 
 Examples include:
 
-- Weapons
-- Armor
-- Ammo
-- Aid
-- Chems
-- Food
-- Drinks
-- Resources
-- Collectibles
-- Books
-- Dataslates
-- Junk
-- Containers
-- Corpses
+* Weapons
+* Armor
+* Ammo
+* Aid
+* Chems
+* Food
+* Drinks
+* Resources
+* Collectibles
+* Books
+* Dataslates
+* Junk
+* Containers
+* Corpses
+* Scanner-based loot sources
+* Asteroid deposits
+* Space cargo
+* Hostile ship debris
 
 If a category is turned off, PWAL will ignore that category.
 
@@ -51,17 +86,19 @@ Destinations control where loot is sent after PWAL decides it can be looted.
 
 Supported destinations include:
 
-- Player
-- PandaWorks Inventory
-- Player Ship Cargo
-- Lodge Safe
-- The Void, where available
+* Player
+* PandaWorks Inventory
+* Player Ship Cargo
+* Lodge Safe
+* The Void, where available
 
 Categories and destinations are separate systems.
 
 A category can be enabled but still routed somewhere other than the player.
 
 If you cannot find an item in your inventory, check the destination you assigned.
+
+Supported space salvage is intended to route recovered space loot into player ship cargo.
 
 ## Some Items Are Forced
 
@@ -71,12 +108,12 @@ Some items must go to the player because they are tied to progression, unlocks, 
 
 Examples include:
 
-- Credits
-- Keycards
-- Skill magazines
-- Landmark books
-- Certain activator-based pickups
-- Quest/progression items when detected by the game
+* Credits
+* Keycards
+* Skill magazines
+* Landmark books
+* Certain activator-based pickups
+* Quest/progression items when detected by the game
 
 These items are not normal storage loot.
 
@@ -104,11 +141,11 @@ It is used for items that should be collected but not necessarily dumped into th
 
 Good candidates for PandaWorks Inventory include:
 
-- Junk
-- Misc items
-- Contraband
-- Overflow loot
-- Items the player wants stored but not carried
+* Junk
+* Misc items
+* Contraband
+* Overflow loot
+* Items the player wants stored but not carried
 
 The point is to reduce inventory clutter.
 
@@ -118,10 +155,13 @@ Player Ship Cargo is useful for resources and heavy storage.
 
 Good candidates include:
 
-- Inorganic resources
-- Organic resources
-- Manufactured resources
-- Crafting materials
+* Inorganic resources
+* Organic resources
+* Manufactured resources
+* Crafting materials
+* Supported space salvage
+
+Supported asteroid deposits, space cargo, and destroyed hostile ship debris are intended to feed recovered items into ship cargo.
 
 Ship cargo depends on the player having a valid home ship.
 
@@ -133,10 +173,10 @@ The Lodge Safe is useful for long-term storage.
 
 Good candidates include:
 
-- Collectibles
-- Rare items
-- Display items
-- Items the player wants to keep but not carry
+* Collectibles
+* Rare items
+* Display items
+* Items the player wants to keep but not carry
 
 Some players may prefer to send collectibles to the Lodge Safe.
 
@@ -164,12 +204,12 @@ The utility device opens the utility terminal from your inventory.
 
 It is meant for quick access to:
 
-- PandaWorks Inventory
-- Lodge Safe
-- Player Ship Cargo
-- Transfer utilities
-- Looting toggle
-- Logging toggle
+* PandaWorks Inventory
+* Lodge Safe
+* Player Ship Cargo
+* Transfer utilities
+* Looting toggle
+* Logging toggle
 
 The utility device is not the main configuration tool.
 
@@ -183,12 +223,12 @@ It is found in the Weapons section of your inventory.
 
 Use it to configure:
 
-- Loot categories
-- Destinations
-- Settings
-- Always Loot behavior
-- Radius behavior
-- Utility menus
+* Loot categories
+* Destinations
+* Settings
+* Always Loot behavior
+* Radius behavior
+* Utility menus
 
 If you are setting PWAL up for the first time, start with the main terminal.
 
@@ -200,13 +240,13 @@ This keeps configuration organized.
 
 Major terminal areas include:
 
-- Loot categories
-- Loot destinations
-- General settings
-- Always Loot settings
-- Utilities
-- Inventory access
-- Transfer tools
+* Loot categories
+* Loot destinations
+* General settings
+* Always Loot settings
+* Utilities
+* Inventory access
+* Transfer tools
 
 If you are lost, go back to the main terminal.
 
@@ -222,7 +262,7 @@ It means selected systems can keep running under controlled conditions.
 
 ## Radius Settings
 
-PWAL uses scan radius settings to control how far it looks for loot.
+PWAL uses scan radius settings to control how far it looks for supported ground loot.
 
 Higher radius means more coverage, but also more work.
 
@@ -231,6 +271,8 @@ Lower radius means less coverage, but better performance.
 Do not crank every radius to max and then act surprised if Starfield starts sweating.
 
 Use a radius that fits your machine and your playstyle.
+
+Space salvage may use separate detection behavior depending on the source being processed. Do not assume the ground loot radius controls every space salvage source.
 
 ## Restricted Locations
 
@@ -248,10 +290,10 @@ Transfer utilities move items between supported storage locations.
 
 Examples include moving items between:
 
-- PandaWorks Inventory
-- Player Ship Cargo
-- Lodge Safe
-- Player
+* PandaWorks Inventory
+* Player Ship Cargo
+* Lodge Safe
+* Player
 
 Transfers are separate from auto-looting.
 
@@ -261,9 +303,9 @@ Transfers move already-collected items.
 
 Do not confuse the two.
 
-## Basic Logic Flow
+## Basic Ground Loot Logic Flow
 
-PWAL’s basic logic looks like this:
+PWAL’s basic ground loot logic looks like this:
 
 1. Is looting enabled?
 2. Is the item in range?
@@ -278,6 +320,23 @@ If any step fails, the item may not move.
 
 That does not automatically mean the mod is broken.
 
+## Basic Space Salvage Logic Flow
+
+PWAL’s basic space salvage logic looks like this:
+
+1. Is looting enabled?
+2. Is the space salvage feature supported by the installed version/plugin?
+3. Is the target a supported space salvage source?
+4. Is the related category or feature enabled?
+5. Is the player in a valid ship state?
+6. Does the player have a valid home ship or ship cargo target?
+7. Can the recovered loot be safely processed?
+8. Move the recovered loot to ship cargo.
+
+If any step fails, the salvage may not move.
+
+Space salvage is not the same thing as normal ground looting. It uses different assumptions, different targets, and different failure points.
+
 ## Player Responsibility
 
 PWAL gives you control.
@@ -286,24 +345,29 @@ That also means you are responsible for your settings.
 
 Before reporting a bug, check:
 
-- Looting is enabled.
-- The category is enabled.
-- The item is close enough.
-- The item belongs to the category you think it does.
-- The destination is configured.
-- The destination is available.
-- The location is not restricted.
-- The item was not routed somewhere else.
+* Looting is enabled.
+* The category is enabled.
+* The item is close enough, if range applies.
+* The item belongs to the category you think it does.
+* The destination is configured.
+* The destination is available.
+* The location is not restricted.
+* The item was not routed somewhere else.
+* The target is actually a supported loot or salvage source.
+* Space salvage is supported by the version/plugin you installed.
 
 Most “missing loot” reports are really “the item went exactly where the player told it to go.”
 
+Or, in space, “that thing was never a valid salvage source in the first place.”
+
 ## Summary
 
-PWAL is built around three core ideas:
+PWAL is built around four core ideas:
 
-- Categories decide what can be looted.
-- Destinations decide where loot goes.
-- Forced rules protect important gameplay items.
+* Categories decide what can be looted.
+* Destinations decide where loot goes.
+* Forced rules protect important gameplay items.
+* Space salvage uses its own pipeline where needed.
 
 Set those correctly and the framework works.
 
