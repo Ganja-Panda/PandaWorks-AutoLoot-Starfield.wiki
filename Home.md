@@ -2,7 +2,7 @@
 
 **PandaWorks AutoLoot** is a configurable auto-looting framework for *Starfield*, built to make looting faster, cleaner, and less miserable without forcing every item into one dumb pile.
 
-PWAL is the successor to **Lazy Panda**, rebuilt as a broader framework with terminal-driven settings, destination routing, utility tools, transfer utilities, category-aware loot handling, and supported space salvage.
+PWAL is the successor to **Lazy Panda**, rebuilt as a broader framework with terminal-driven settings, destination routing, utility tools, transfer utilities, category-aware loot handling, scanner-based loot support, and supported space salvage.
 
 This is not just a “loot nearby stuff” mod.
 
@@ -16,7 +16,32 @@ PWAL is in active public release.
 
 Core systems are working, and the framework now supports ground looting, containers, corpses, scanner-based loot sources, asteroid deposits, space cargo, and destroyed hostile ship debris.
 
+Version **1.1.2** confirms supported space salvage working across all three major tested space salvage paths:
+
+* Asteroid deposits to ship cargo
+* Space cargo to ship cargo
+* Destroyed hostile ship debris to ship cargo
+
 Testing and polish are still ongoing. Expect rough edges, missed edge cases, and the occasional Bethesda-flavored gremlin crawling out of the vents.
+
+## Why This Matters
+
+Before PWAL 1.1.2, players often needed separate solutions for different parts of Starfield’s loot cleanup:
+
+* A normal auto-looter
+* A separate asteroid looter
+* A separate ship debris looter
+* Additional workarounds for space salvage behavior
+
+PWAL brings those pieces together under one configurable framework.
+
+One framework.
+One configuration system.
+Ground loot and space salvage handled together.
+Less mod stacking.
+Less overlap.
+Less repetitive cleanup.
+More time actually playing Starfield.
 
 ## Core Features
 
@@ -56,13 +81,13 @@ Some item groups are intentionally forced for gameplay or engine reasons. For ex
 
 Contraband is handled specially so it can avoid normal inventory scan problems.
 
-Supported space salvage is intended to feed recovered space loot into ship cargo.
+Supported space salvage is sent to **Player Ship Cargo**.
 
 ## Space Salvage
 
-PWAL now supports selected space-based loot sources.
+PWAL supports selected space-based loot sources.
 
-Depending on version and installed plugins, this may include:
+Confirmed working in version **1.1.2**:
 
 * Asteroid deposits
 * Space cargo
@@ -73,6 +98,8 @@ Space salvage is handled through its own isolated pipeline instead of being forc
 This keeps space salvage cleaner, safer, and easier to maintain while still letting PWAL act as one unified loot framework from the player’s point of view.
 
 Space salvage does **not** mean PWAL can loot every object floating in space. Some objects are scenery, quest objects, activators, markers, or Bethesda nonsense wearing a rock costume.
+
+PWAL does not delete, disable, or mutate ship debris refs. It only transfers supported inventory.
 
 ## Utility Device
 
@@ -149,15 +176,15 @@ Do not start by dumping an entire shipyard into the system and then blame the pa
 
 Recommended reading order:
 
-1. [Getting Started](Getting-Started)
-2. [Installation](Installation)
-3. [Quick Start](Quick-Start)
-4. [Core Concepts](Core-Concepts)
-5. [Utility Device](Utility-Device)
-6. [Terminal Menus](Terminal-Menus)
-7. [Destinations](Destinations)
-8. [Loot Categories](Loot-Categories)
-9. [Space Salvage](Space-Salvage)
-10. [Call Global Functions](Call-Global-Functions)
-11. [Troubleshooting](Troubleshooting)
-12. [Support](Support)
+1. [[Getting Started](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Getting-Started)](Getting-Started)
+2. [[Installation](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Installation)](Installation)
+3. [[Quick Start](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Quick-Start)](Quick-Start)
+4. [[Core Concepts](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Core-Concepts)](Core-Concepts)
+5. [[Space Salvage](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Space-Salvage)](Space-Salvage)
+6. [[Utility Device](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Utility-Device)](Utility-Device)
+7. [[Terminal Menus](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Terminal-Menus)](Terminal-Menus)
+8. [[Destinations](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Destinations)](Destinations)
+9. [[Loot Categories](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Loot-Categories)](Loot-Categories)
+10. [[Call Global Functions](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Call-Global-Functions)](Call-Global-Functions)
+11. [[Troubleshooting](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Troubleshooting)](Troubleshooting)
+12. [[Support](https://chatgpt.com/g/g-p-69daffb778648191932b07b2b2363283/c/Support)](Support)
