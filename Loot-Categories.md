@@ -12,6 +12,8 @@ If looting is disabled, PWAL will ignore everything.
 
 Read that twice before reporting a bug.
 
+PWAL now supports both ground loot categories and selected space salvage categories. These are handled under one framework, but they may use different backend logic depending on the loot source.
+
 ## How Categories Work
 
 Each loot category is a filter.
@@ -26,24 +28,69 @@ If the category is disabled, PWAL leaves it alone.
 
 That is intentional.
 
+Some categories are normal item categories.
+
+Some categories are source categories, such as containers, corpses, scanner-based loot sources, asteroid deposits, space cargo, or hostile ship debris.
+
+Both matter.
+
+An item may be valid, but the source that contains it may still be disabled.
+
 ## Main Category Groups
 
 PWAL organizes loot into broad groups.
 
 These may include:
 
-- Consumables
-- Armor
-- Books and Dataslates
-- Miscellaneous
-- Resources
-- Weapons
-- Containers
-- Corpses
-- Harvestables
-- Special backend categories
+* Consumables
+* Armor
+* Books and Dataslates
+* Miscellaneous
+* Resources
+* Weapons
+* Containers
+* Corpses
+* Harvestables
+* Scanner-based loot sources
+* Space salvage
+* Special backend categories
 
 Exact menus may change as the framework develops.
+
+## Ground Loot Categories
+
+Ground loot categories cover normal gameplay loot sources.
+
+These may include:
+
+* Loose items
+* Containers
+* Corpses
+* Harvestables
+* Scanner-based pickups
+* Supported world objects
+
+Ground loot may be affected by scan radius, location restrictions, category toggles, destination settings, and forced-routing rules.
+
+## Space Salvage Categories
+
+Space salvage covers selected space-based loot sources.
+
+Depending on version and installed plugins, this may include:
+
+* Asteroid deposits
+* Space cargo
+* Destroyed hostile ship debris
+
+Space salvage is handled through its own isolated pipeline instead of being forced through the normal ground-looting scanner.
+
+This keeps space salvage cleaner, safer, and easier to maintain.
+
+Space salvage does **not** mean PWAL can loot every floating object in space.
+
+Some space objects are scenery, quest objects, activators, markers, or Bethesda nonsense wearing a rock costume.
+
+If space salvage is enabled but something does not loot, make sure the object is actually a supported space salvage source.
 
 ## Consumables
 
@@ -51,10 +98,10 @@ Consumables include items the player can eat, drink, inject, or otherwise use.
 
 Common consumable categories include:
 
-- Aid
-- Chems
-- Drinks
-- Food
+* Aid
+* Chems
+* Drinks
+* Food
 
 These categories can usually be toggled separately.
 
@@ -68,10 +115,10 @@ Armor categories cover wearable protective gear.
 
 Common armor categories include:
 
-- Apparel
-- Backpacks
-- Helmets
-- Spacesuits
+* Apparel
+* Backpacks
+* Helmets
+* Spacesuits
 
 Armor can take up a lot of inventory space.
 
@@ -85,12 +132,12 @@ Weapon categories cover usable weapons.
 
 Common weapon categories include:
 
-- Heavy Weapons
-- Melee Weapons
-- Pistols
-- Rifles
-- Shotguns
-- Throwable Weapons
+* Heavy Weapons
+* Melee Weapons
+* Pistols
+* Rifles
+* Shotguns
+* Throwable Weapons
 
 Weapons are often worth checking manually if you care about rolls, mods, or condition-style preference.
 
@@ -104,10 +151,10 @@ Books and dataslates cover readable items.
 
 This area may include:
 
-- Books
-- Dataslates
-- Landmark books
-- Skill magazines
+* Books
+* Dataslates
+* Landmark books
+* Skill magazines
 
 Some of these are forced to the player.
 
@@ -123,13 +170,13 @@ Miscellaneous covers a lot of loose item types.
 
 Depending on the current build, misc categories may include:
 
-- Ammo
-- Crafting items
-- Contraband
-- Currency
-- Junk
-- Keycards
-- Collectibles
+* Ammo
+* Crafting items
+* Contraband
+* Currency
+* Junk
+* Keycards
+* Collectibles
 
 Misc is where things can get messy because Starfield has a lot of items that live under broad item types.
 
@@ -205,11 +252,17 @@ PWAL may separate resources into several groups.
 
 Common resource groups include:
 
-- Inorganic Resources
-- Organic Resources
-- Manufactured Resources
+* Inorganic Resources
+* Organic Resources
+* Manufactured Resources
 
 Resources are often best handled differently than normal loot because players may want them stored for crafting, research, outposts, or ship work.
+
+Resources may come from several different sources, including normal loot, harvestables, scanner-based pickups, asteroid deposits, and supported space salvage.
+
+The resource type and the loot source are not always the same thing.
+
+For example, an inorganic resource may come from a normal pickup, a harvestable source, a scanner-based source, or an asteroid deposit depending on how the game exposes it.
 
 ## Inorganic Resources
 
@@ -217,11 +270,11 @@ Inorganic resources include mined or mineral-style resources.
 
 Common rarity groups may include:
 
-- Common
-- Uncommon
-- Rare
-- Exotic
-- Unique
+* Common
+* Uncommon
+* Rare
+* Exotic
+* Unique
 
 Harvest versions and spell-harvest versions may exist internally, but they should follow the main inorganic resource handling instead of being treated like separate player-facing destination systems.
 
@@ -233,13 +286,13 @@ Organic resources include biological materials.
 
 Common rarity or handling groups may include:
 
-- Common
-- Uncommon
-- Rare
-- Exotic
-- Unique
-- Legendary
-- Nonlethal Harvest
+* Common
+* Uncommon
+* Rare
+* Exotic
+* Unique
+* Legendary
+* Nonlethal Harvest
 
 Organic resources may come from flora, fauna, harvest behavior, or other game systems.
 
@@ -251,9 +304,9 @@ Manufactured resources are crafted or industrial resource items.
 
 They may be grouped by tier, such as:
 
-- Tier 01
-- Tier 02
-- Tier 03
+* Tier 01
+* Tier 02
+* Tier 03
 
 These are usually crafting-related and may be routed separately from raw resources depending on available settings.
 
@@ -287,7 +340,7 @@ That means the corpse inventory is transferred as a whole. Armor, weapons, ammo,
 
 All corpse loot goes to the selected corpse loot destination.
 
-Filtered corpse looting is planned, but it is not available in the current version.  
+Filtered corpse looting is planned, but it is not available in the current version.
 
 ## Harvestables
 
@@ -301,6 +354,73 @@ That means some harvest-related items may need special rules.
 
 If a harvest item must go to the player because of how the game handles it, PWAL will follow that rule.
 
+## Scanner-Based Loot Sources
+
+Scanner-based loot sources cover items or resources exposed through scanner-style gameplay systems.
+
+These are not always the same as normal loose items.
+
+Some scanner-based sources may behave like activators, harvestables, resource pickups, or other game-specific references.
+
+If scanner-based loot support is disabled, PWAL may ignore those sources even if the resulting item category is enabled.
+
+If scanner-based loot support is enabled but a specific source still does not loot, the source may not be exposed in a way PWAL can safely process.
+
+Bethesda loves hiding loot behind three fake doors and a cursed reference type.
+
+## Asteroid Deposits
+
+Asteroid deposits are supported space salvage sources.
+
+These are handled separately from normal ground loot.
+
+Asteroid deposits may produce resources, but the asteroid deposit itself is a space salvage source.
+
+That means both the space salvage behavior and the related resource handling may matter.
+
+Supported asteroid deposit loot is intended to route into player ship cargo.
+
+If asteroid deposits are not looting, check:
+
+* Looting is enabled.
+* Space salvage support is available in the installed version/plugin.
+* Asteroid deposit support is enabled, if separately configurable.
+* The target is actually a supported asteroid deposit.
+* The player has a valid home ship or ship cargo target.
+
+## Space Cargo
+
+Space cargo covers supported cargo-style loot sources found during space gameplay.
+
+Space cargo is not the same thing as normal ground containers.
+
+Supported space cargo is handled through the space salvage pipeline and is intended to route into player ship cargo.
+
+If space cargo does not loot, check that the object is actually a supported space cargo source and not scenery, a quest object, or some decorative space trash wearing a useful-looking hat.
+
+## Destroyed Hostile Ship Debris
+
+Destroyed hostile ship debris covers supported salvage from destroyed enemy ships.
+
+This is handled through the space salvage pipeline.
+
+Hostile ship debris is not the same thing as normal containers, corpses, or loose ground loot.
+
+Supported hostile ship debris is intended to route recovered loot into player ship cargo.
+
+If hostile ship debris does not loot, check:
+
+* Looting is enabled.
+* Space salvage support is available in the installed version/plugin.
+* Hostile ship debris support is enabled, if separately configurable.
+* The destroyed ship/debris is actually supported.
+* The player has a valid home ship or ship cargo target.
+* The debris has exposed loot PWAL can safely process.
+
+Not every destroyed object in space is guaranteed to be salvageable.
+
+Some of it is just Bethesda confetti.
+
 ## Always Loot Interaction
 
 Always Loot does not mean “loot everything.”
@@ -311,18 +431,20 @@ If a category is not enabled, Always Loot does not magically make the category v
 
 Always Loot is a control layer, not a free-for-all button.
 
+Space salvage may have separate rules depending on the source. Do not assume Always Loot overrides every space salvage requirement.
+
 ## Forced Categories
 
 Some categories are controlled by the framework instead of normal player routing.
 
 Examples include:
 
-- Currency
-- Keycards
-- Skill magazines
-- Landmark books
-- Collectibles
-- Contraband
+* Currency
+* Keycards
+* Skill magazines
+* Landmark books
+* Collectibles
+* Contraband
 
 These rules exist for safety, progression, or gameplay reasons.
 
@@ -330,11 +452,23 @@ Not every category should be player-configurable.
 
 Some switches should stay behind the glass before someone presses them with their forehead.
 
+## Backend and Special Categories
+
+Some categories exist mostly for internal framework handling.
+
+These may include special routing groups, forced-routing groups, scanner support groups, harvest support groups, or space salvage support groups.
+
+Not every backend category needs a player-facing toggle.
+
+Some backend rules exist so the framework can keep the menu usable instead of turning the terminal into a haunted spreadsheet.
+
 ## If A Category Is Missing
 
 Some old or separate categories may have been merged.
 
 For example, several collectible-style misc categories may now be handled under Collectibles.
+
+Some harvest, scanner, or space salvage behavior may also be grouped under broader framework settings instead of appearing as fifty separate toggles.
 
 That does not mean the category was forgotten.
 
@@ -344,17 +478,22 @@ It means the framework was cleaned up so the terminal menu does not become a cur
 
 Check this first:
 
-- Is looting enabled?
-- Is that category enabled?
-- Is the item actually part of that category?
-- Is the item in scan range?
-- Is the location allowed?
-- Is the item blocked by forced rules?
-- Is the item exposed to Papyrus/CK in a way PWAL can process?
+* Is looting enabled?
+* Is that category enabled?
+* Is the related source type enabled?
+* Is the item actually part of that category?
+* Is the source actually supported?
+* Is the item in scan range, if range applies?
+* Is the location allowed?
+* Is the destination available?
+* Is the item blocked by forced rules?
+* Is the item exposed to Papyrus/CK in a way PWAL can process?
 
 Most reports should start with category settings.
 
 If the category is off, the item will not loot.
+
+If the source type is off, PWAL may never process the source in the first place.
 
 That is not a bug.
 
@@ -366,11 +505,17 @@ Categories decide whether PWAL can loot an item.
 
 Destinations decide where the item goes.
 
+Some loot may also have forced routing for safety, progression, or engine behavior.
+
+Supported space salvage is intended to route into player ship cargo.
+
 Check the destination page and your destination settings.
 
 ## Summary
 
 Loot categories decide what PWAL is allowed to loot.
+
+Source categories decide what kinds of loot sources PWAL is allowed to process.
 
 Destinations decide where that loot goes.
 
@@ -380,6 +525,8 @@ Collectibles always go to the player.
 
 Contraband defaults to PandaWorks Inventory.
 
-If something is not being looted, check the category before blaming the framework.
+Supported space salvage is handled through a separate pipeline and is intended to route recovered loot into player ship cargo.
+
+If something is not being looted, check the category and source type before blaming the framework.
 
 The panda only grabs what you told it to grab.
