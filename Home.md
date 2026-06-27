@@ -152,7 +152,7 @@ Support, bug reports, testing feedback, and general discussion are handled throu
 
 Join here:
 
-https://discord.gg/aGJhkYb4
+https://discord.gg/u8QMDhhkth
 
 ## Recommended First-Time Test
 
