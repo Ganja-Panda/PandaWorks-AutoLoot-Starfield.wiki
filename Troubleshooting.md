@@ -106,9 +106,13 @@ Some items ignore normal destination settings.
 
 That is intentional.
 
-Supported space salvage is intended to route into Player Ship Cargo.
+Supported space salvage routes into **Player Ship Cargo**.
 
 If asteroid deposits, space cargo, or hostile ship debris salvage does not appear in your player inventory, check ship cargo first.
+
+Current contraband routing uses the **Lodge Safe**.
+
+If contraband does not appear where expected, check the Lodge Safe first.
 
 ## Loot Is Missing
 
@@ -119,7 +123,9 @@ Check all possible destinations:
 * Player Ship Cargo
 * Lodge Safe
 
-If the missing loot came from supported space salvage, check Player Ship Cargo first.
+If the missing loot came from supported space salvage, check **Player Ship Cargo** first.
+
+If the missing loot is contraband, check the **Lodge Safe** first.
 
 If The Void is enabled and you routed the item there, it may be gone.
 
@@ -139,15 +145,19 @@ PWAL does this so collectible pickups do not disappear into storage and confuse 
 
 The panda does not hoard your action figures.
 
-## Contraband Goes To PandaWorks Inventory
+## Contraband Goes To Lodge Safe
 
-This is intended.
+This is intended in the current release.
 
-Contraband defaults to PandaWorks Inventory because Starfield’s contraband scan system can create stupid arrest-loop problems.
+Contraband currently routes to the **Lodge Safe** because Starfield’s contraband scan system can create stupid arrest-loop problems.
 
-PWAL is trying to prevent automated contraband handling from getting the player repeatedly busted.
+PandaWorks Inventory is being reviewed because it became visible to the contraband scanner unexpectedly.
+
+Until that scanner behavior is fully understood and corrected, Lodge Safe routing is the safer current behavior.
 
 If you want to smuggle contraband, move it manually when you are ready.
+
+PWAL is trying to prevent automated contraband handling from getting the player repeatedly busted.
 
 ## Ship Cargo Does Not Work
 
@@ -184,7 +194,7 @@ Check:
 * Are you checking Player Ship Cargo instead of player inventory?
 * Is the object scenery, a quest object, an unsupported activator, or decorative space trash?
 
-Supported space salvage may include:
+Confirmed supported in version **1.1.2**:
 
 * Asteroid deposits
 * Space cargo
@@ -255,13 +265,17 @@ It is not a normal container.
 
 It is not a loose item sitting on a table.
 
+PWAL does not delete, disable, or mutate ship debris refs.
+
+It only transfers supported inventory.
+
 Not every destroyed object in space is guaranteed to be salvageable.
 
 Some of it is just the game throwing shiny wreckage at you and whispering, “good luck, idiot.”
 
 ## Space Loot Went To The Wrong Place
 
-Supported space salvage is intended to route into Player Ship Cargo.
+Supported space salvage routes into **Player Ship Cargo**.
 
 If you expected space salvage to appear somewhere else, check Player Ship Cargo first.
 
@@ -284,8 +298,11 @@ Check:
 * Are you checking the correct storage?
 * Is the item forced somewhere else?
 * Did the item route to Player, PandaWorks Inventory, or Ship Cargo instead?
+* Is the missing item contraband?
 
 The Lodge Safe is a supported storage destination, but forced routing rules still apply.
+
+Current contraband routing uses the Lodge Safe.
 
 ## PandaWorks Inventory Does Not Show Items
 
@@ -297,7 +314,9 @@ That is the entire point of separate storage.
 
 If you routed something to PandaWorks Inventory, check PandaWorks Inventory.
 
-Contraband should usually be checked here first unless you manually moved it somewhere else.
+Contraband is not currently expected to appear in PandaWorks Inventory by default.
+
+Current contraband routing uses the Lodge Safe.
 
 ## A Category Is Not Looting
 
@@ -582,6 +601,13 @@ For space salvage reports, also include:
 * Whether you had a valid home ship
 * Whether you tested more than one salvage source
 
+For contraband reports, also include:
+
+* Whether you checked the Lodge Safe
+* Whether contraband appeared in player inventory or ship cargo
+* Whether a contraband scan occurred
+* Whether another mod affects contraband, ship cargo, or storage containers
+
 Do not report “it does not work” with no details.
 
 That is not a bug report.
@@ -597,6 +623,10 @@ Good:
 Good space salvage report:
 
 “PWAL v1.1.2. Looting enabled. Space salvage enabled. Tested destroyed hostile ship debris after combat in orbit. Player has valid home ship. Checked Player Ship Cargo and salvage did not appear. Logging enabled. Asteroid deposits worked in the same session.”
+
+Good contraband report:
+
+“PWAL v1.1.2. Contraband looted. Checked Lodge Safe first. Contraband did not appear there. Player inventory and ship cargo were also checked. A contraband scan occurred afterward.”
 
 Bad:
 
@@ -627,9 +657,12 @@ Check:
 * Item supported
 * Scripts installed
 * Plugin enabled
+* Lodge Safe, if checking contraband
 * Valid home ship, if using ship cargo or space salvage
 
 Supported space salvage routes into Player Ship Cargo.
+
+Current contraband routing uses Lodge Safe.
 
 Ground loot and space salvage do not always fail for the same reasons.
 
