@@ -13,7 +13,7 @@ Discord is the main place for:
 
 Join here:
 
-https://discord.gg/aGJhkYb4
+https://discord.gg/u8QMDhhkth
 
 ## Before Asking For Help
 
