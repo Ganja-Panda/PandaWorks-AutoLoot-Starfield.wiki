@@ -51,6 +51,27 @@ Space salvage does **not** mean PWAL can loot every object floating in space.
 
 Some space objects are scenery, quest objects, activators, markers, or Bethesda nonsense wearing a rock costume.
 
+## Why One Framework Matters
+
+Before PWAL supported space salvage, players often needed separate solutions for different parts of Starfield’s loot cleanup.
+
+That could mean:
+
+* One auto-looter for normal ground gameplay
+* Another tool for asteroid deposits
+* Another tool for ship debris
+* More overlap
+* More conflicts
+* More chances for two mods to fight over the same inventory source
+
+PWAL brings supported ground loot and supported space salvage together under one player-facing framework.
+
+One setup.
+One routing system.
+One place to check.
+Less mod stacking.
+Less repetitive cleanup.
+
 ## Categories Control What Gets Looted
 
 Loot categories control whether PWAL is allowed to loot a type of item.
@@ -72,13 +93,12 @@ Examples include:
 * Containers
 * Corpses
 * Scanner-based loot sources
-* Asteroid deposits
-* Space cargo
-* Hostile ship debris
 
 If a category is turned off, PWAL will ignore that category.
 
 Do not report this as a bug. The setting is doing its job.
+
+Space salvage may have its own supported features and backend handling depending on the version and plugin. Do not assume every space object is controlled by the same category logic as normal ground loot.
 
 ## Destinations Control Where Loot Goes
 
@@ -98,7 +118,7 @@ A category can be enabled but still routed somewhere other than the player.
 
 If you cannot find an item in your inventory, check the destination you assigned.
 
-Supported space salvage is intended to route recovered space loot into player ship cargo.
+Supported space salvage is intended to route recovered space loot into **Player Ship Cargo**.
 
 ## Some Items Are Forced
 
@@ -151,7 +171,7 @@ The point is to reduce inventory clutter.
 
 ## Player Ship Cargo
 
-Player Ship Cargo is useful for resources and heavy storage.
+Player Ship Cargo is useful for resources, heavy storage, and supported space salvage.
 
 Good candidates include:
 
@@ -159,7 +179,9 @@ Good candidates include:
 * Organic resources
 * Manufactured resources
 * Crafting materials
-* Supported space salvage
+* Supported asteroid deposits
+* Supported space cargo
+* Supported destroyed hostile ship debris
 
 Supported asteroid deposits, space cargo, and destroyed hostile ship debris are intended to feed recovered items into ship cargo.
 
@@ -325,17 +347,30 @@ That does not automatically mean the mod is broken.
 PWAL’s basic space salvage logic looks like this:
 
 1. Is looting enabled?
-2. Is the space salvage feature supported by the installed version/plugin?
+2. Is the installed version or plugin able to support that space salvage source?
 3. Is the target a supported space salvage source?
-4. Is the related category or feature enabled?
-5. Is the player in a valid ship state?
-6. Does the player have a valid home ship or ship cargo target?
-7. Can the recovered loot be safely processed?
-8. Move the recovered loot to ship cargo.
+4. Is the player in a valid ship state?
+5. Does the player have a valid home ship or ship cargo target?
+6. Can the recovered loot be safely processed?
+7. Move the recovered loot to ship cargo.
 
 If any step fails, the salvage may not move.
 
 Space salvage is not the same thing as normal ground looting. It uses different assumptions, different targets, and different failure points.
+
+## Supported Space Salvage
+
+Confirmed supported in version **1.1.2**:
+
+* Asteroid deposits to ship cargo
+* Space cargo to ship cargo
+* Destroyed hostile ship debris to ship cargo
+
+This does not mean every rock, wreck, marker, activator, or visual object in space is lootable.
+
+Supported means PWAL has a working path for that source.
+
+Unsupported means the object may not expose usable inventory, may not be safe to process, or may simply be Bethesda nonsense wearing a convincing costume.
 
 ## Player Responsibility
 
@@ -346,7 +381,7 @@ That also means you are responsible for your settings.
 Before reporting a bug, check:
 
 * Looting is enabled.
-* The category is enabled.
+* The category is enabled, if the system uses category control.
 * The item is close enough, if range applies.
 * The item belongs to the category you think it does.
 * The destination is configured.
@@ -354,7 +389,8 @@ Before reporting a bug, check:
 * The location is not restricted.
 * The item was not routed somewhere else.
 * The target is actually a supported loot or salvage source.
-* Space salvage is supported by the version/plugin you installed.
+* For space salvage, you checked Player Ship Cargo.
+* Space salvage is supported by the version or plugin you installed.
 
 Most “missing loot” reports are really “the item went exactly where the player told it to go.”
 
