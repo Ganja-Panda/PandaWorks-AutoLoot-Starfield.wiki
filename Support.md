@@ -19,6 +19,6 @@ For ship issues, also state which ship was current/home, whether it was player-o
 
 Project support and discussion are handled through the PandaWorks Discord:
 
-https://discord.gg/u8QMDhhkth
+[PandaWorks Studios Discord](https://discord.gg/u8QMDhhkth)
 
 Do not redistribute, modify, port, or reupload PWAL project content without explicit permission from PandaWorks Studios / Ganja Panda.
